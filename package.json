@@ -1,0 +1,23 @@
+{
+  "name": "caderneta-professor",
+  "version": "1.0.0",
+  "description": "Caderneta do Professor – Colégio Nossa Senhora da Anunciação",
+  "author": "Colégio Nossa Senhora da Anunciação",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "ao.nsa.cadernetaprofessor",
+    "productName": "Caderneta do Professor",
+    "files": ["main.js", "preload.js", "licenca.js", "www/**", "build/icon.png"],
+    "win": { "target": "nsis", "icon": "build/icon.ico" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "language": "2070" },
+    "artifactName": "Caderneta-do-Professor-Setup-${version}.${ext}"
+  }
+}
